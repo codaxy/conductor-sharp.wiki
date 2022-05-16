@@ -1,1 +1,0 @@
-A Conductor client library with some quality of life additions and a builder for conductor workflows. More info soon on wiki
