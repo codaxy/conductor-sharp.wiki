@@ -1,1 +1,1 @@
-* Keep request and response models in the same file with the worker if you plan on having a lot of workers. The number of files quickly becomes a problem.
+* Keep request and response models in the same file with the worker if you plan on having a lot of workers. This is usually not good, but the number of files can make the project hard to navigate.
