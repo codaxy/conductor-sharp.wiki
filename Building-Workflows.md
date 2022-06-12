@@ -14,7 +14,14 @@ builder.AddTask(
 ## Simple
 
 ```
-public class ValidateProvisionInput : IRequest<ValidateProvisionOutput> { }
+
+public class ValidateProvisionInput : IRequest<ValidateProvisionOutput> 
+{ 
+    public dynamic Platform { get;set; }
+    public dynamic Version { get;set; }
+    public dynamic License { get;set; }
+    public dynamic Template { get;set; }   
+}
 public class ValidateProvisionOutput { }
 
 pubic class ValidateProvision : SimpleTaskModel<ValidateProvisionInput, ValidateProvisionOutput> { }
