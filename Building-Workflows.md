@@ -72,3 +72,21 @@ builder.AddTask(
 );
 ```
 ## Sub Workflow
+```
+public class ProvisionServiceInput : IRequest<ProvisionServiceOutput> 
+{
+    public dynamic Context { get;set }
+    public dynamic ServiceSpecification { get;set }
+}
+
+public class ProvisionServiceOutput { }
+
+public class ProvisionService  : SubWorkflowTaskModel<ProvisionServiceInput, ProvisionServiceOutput> { }
+
+public ProvisionService ProvisionService { get;set; }
+
+builder.AddTask(
+    a => a.ProvisionService,
+    b => new() { Context = b.WorkflowInput.Context, ServiceSpecification = b.WorkflowInput.Specification }
+);
+``` 
