@@ -18,7 +18,7 @@ public void ConfigureContainer(ContainerBuilder builder)
         );
 }
 ```
-These extension methods will add a background service that will poll conductor for tasks handled by the application and execute them concurrently.
+These extension methods add a background service that will poll conductor for tasks handled by the application and execute them concurrently.
 
 ## Task/Wokflow Registration
 Registering of tasks and workflows to conductor is done by registering the workflow and worker classes to dependency injection. At runtime all the registrations are resolved and requests are made to Conductor to add the workflows and tasks.
