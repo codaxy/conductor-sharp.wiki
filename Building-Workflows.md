@@ -59,6 +59,8 @@ public class ValidateProvisionOutput { }
 
 pubic class ValidateProvision : SimpleTaskModel<ValidateProvisionInput, ValidateProvisionOutput> { }
 
+public ValidateProvision ValidateProvision { get;set; }
+
 builder.AddTask(
     a => a.ValidateProvision,
     b =>
