@@ -13,4 +13,22 @@ builder.AddTask(
 ## Decision/Switch
 ## Simple
 
+```
+public class ValidateProvisionInput : IRequest<ValidateProvisionOutput> { }
+public class ValidateProvisionOutput { }
+
+pubic class ValidateProvision : SimpleTaskModel<ValidateProvisionInput, ValidateProvisionOutput> { }
+
+builder.AddTask(
+    a => a.ValidateProvision,
+    b =>
+        new()
+        {
+            Platform = b.WorkflowInput.Platform,
+            Version = b.WorkflowInput.Version,
+            License = b.WorkflowInput.Licence,
+            Template = b.WorkflowInput.Template,
+        }
+);
+```
 ## Sub Workflow
