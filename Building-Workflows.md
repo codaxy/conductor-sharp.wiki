@@ -1,3 +1,25 @@
+## Workflow Builder
+
+Workflows are built 
+```
+public abstract class Workflow<TInput, TOutput> : ITypedWorkflow
+        where TInput : WorkflowInput<TOutput>
+        where TOutput : WorkflowOutput
+{
+    public TInput WorkflowInput { get; set; }
+    public TOutput WorkflowOutput { get; set; }
+    public WorkflowId Id { get; set; }
+
+    public abstract WorkflowDefinition GetDefinition();
+}
+...
+public override WorkflowDefinition GetDefinition()
+{
+   var builder = new WorkflowDefinitionBuilder<ExampleWorkflow>();
+   ...
+   return builder.Build(options => options.Version = 1);
+}
+```
 ## Lambda
 ```
 public LambdaTaskModel<ReplaceColonLambdaInput, ReplaceColonLambdaOutput> ReplaceColon { get; set; }
