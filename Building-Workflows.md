@@ -2,7 +2,7 @@
 
 Workflows are built by inheriting the *Workflow* class and overriding the *GetDefinition* method. This method should make use of the *WorkflowDefinitionBuilder* to programatically build up the workflow definition. 
 
-In some cases (when dealing with legacy workflows, or in cases where the builder does not yet support a specific feature of conductor) the definition can be read from a file, or by instantiating the task definition object manually.
+In some cases (when dealing with legacy workflows, or in cases where the builder does not yet support a specific feature of conductor) the definition can be read from a file, or by instantiating the task definition object manually. This approach should be used as a last option since it does not provide any compile time error checks.
 
 ```
 public abstract class Workflow<TInput, TOutput> : ITypedWorkflow
