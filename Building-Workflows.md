@@ -11,6 +11,31 @@ builder.AddTask(
 
 ## Dynamic Fork-Join
 ## Decision/Switch
+
+
+```
+public DecisionTaskModel ShouldRevertClassUpdateDecision { get;set; }
+
+builder.AddTask(
+    a => a.ShouldRevertClassUpdateDecision,
+    b => new() { CaseValueParam = "${original_workflow_tasks.output.tasks.update_class.status}" },
+    (
+        "COMPLETED",
+        c =>
+            c.WithTask(
+                    d => d.RevertRegistryChange,
+                    e =>
+                        new()
+                        {
+                            Class = "${original_workflow_tasks.output.tasks.get_info.outputData.class}",
+                            ServiceId = "${original_workflow_tasks.output.tasks.get_info.outputData.id}",
+                        }
+                )
+                .WithTask(d => d.Wait, e => new() { Minutes = 1 })
+    )
+);
+```
+
 ## Simple
 
 ```
@@ -22,6 +47,7 @@ public class ValidateProvisionInput : IRequest<ValidateProvisionOutput>
     public dynamic License { get;set; }
     public dynamic Template { get;set; }   
 }
+
 public class ValidateProvisionOutput { }
 
 pubic class ValidateProvision : SimpleTaskModel<ValidateProvisionInput, ValidateProvisionOutput> { }
