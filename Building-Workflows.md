@@ -9,6 +9,19 @@ builder.AddTask(
 );
 ```
 ## Dynamic Fork-Join
+```
+public DynamicForkJoinTaskModel DynamicForkJoin { get; set; }
+
+builder.AddTask(
+    a => a.DynamicForkJoin,
+    b =>
+        new()
+        {
+            DynamicTasks = b.PrepareDynamicProvisionTasks.Output.DynamicTasks,
+            DynamicTasksI = b.PrepareDynamicProvisionTasks.Output.DynamicTasksI
+        }
+);
+```
 ## Decision/Switch
 ```
 public DecisionTaskModel ShouldRevertClassUpdateDecision { get;set; }
