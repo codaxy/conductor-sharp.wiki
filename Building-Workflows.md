@@ -8,11 +8,8 @@ builder.AddTask(
    "return { squished_mac: $.lambdaValue.toLowerCase().replaceAll(':','')}"
 );
 ```
-
 ## Dynamic Fork-Join
 ## Decision/Switch
-
-
 ```
 public DecisionTaskModel ShouldRevertClassUpdateDecision { get;set; }
 
@@ -35,11 +32,8 @@ builder.AddTask(
     )
 );
 ```
-
 ## Simple
-
 ```
-
 public class ValidateProvisionInput : IRequest<ValidateProvisionOutput> 
 { 
     public dynamic Platform { get;set; }
