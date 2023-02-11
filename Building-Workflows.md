@@ -34,7 +34,7 @@ As per the Conductor docs:
 > 2. A list of inputs to each of these forked tasks or sub-workflows
 > 3. A task prior to the FORK_JOIN_DYNAMIC tasks outputs 1 and 2 above that can be wired in as in input to the FORK_JOIN_DYNAMIC tasks
 
-The library simplifies the construction of dynamic fork joins by doing adding both the `FORK_JOIN_DYNAMIC` and the `JOIN` tasks using one builder. The `DynamicTasks` and `DynamicTasksI` parameters are provided by other Tasks or Workflows, and are bound to the `DynamicForkJoin` Workflow task.
+The library simplifies the construction of dynamic fork joins by adding both the `FORK_JOIN_DYNAMIC` and the `JOIN` tasks using one builder. The `DynamicTasks` and `DynamicTasksI` parameters are provided by other Tasks or Workflows, and are bound to the `DynamicForkJoin` Workflow task.
 ```csharp
 public DynamicForkJoinTaskModel DynamicForkJoin { get; set; }
 
