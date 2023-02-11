@@ -4,7 +4,7 @@ This library implements a workflow builder that attempts to solve this problem b
 
 Without builder:
 
-```
+```json
 {
   "createTime": 0,
   "updateTime": 0,
