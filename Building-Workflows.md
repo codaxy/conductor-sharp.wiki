@@ -1,28 +1,3 @@
-## Workflow Builder
-
-Workflows are built by inheriting the *Workflow* class and overriding the *GetDefinition* method. This method should make use of the *WorkflowDefinitionBuilder* to programatically build up the workflow definition. 
-
-In some cases (when dealing with legacy workflows, or in cases where the builder does not yet support a specific feature of conductor) the definition can be read from a file, or by instantiating the task definition object manually. This approach should be used as a last option since it does not provide any compile time error checks.
-
-```
-public abstract class Workflow<TInput, TOutput> : ITypedWorkflow
-        where TInput : WorkflowInput<TOutput>
-        where TOutput : WorkflowOutput
-{
-    public TInput WorkflowInput { get; set; }
-    public TOutput WorkflowOutput { get; set; }
-    public WorkflowId Id { get; set; }
-
-    public abstract WorkflowDefinition GetDefinition();
-}
-...
-public override WorkflowDefinition GetDefinition()
-{
-   var builder = new WorkflowDefinitionBuilder<ExampleWorkflow>();
-   ...
-   return builder.Build(options => options.Version = 1);
-}
-```
 ## Lambda
 ```
 public LambdaTaskModel<ReplaceColonLambdaInput, ReplaceColonLambdaOutput> ReplaceColon { get; set; }
