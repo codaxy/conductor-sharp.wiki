@@ -7,10 +7,10 @@ Without builder:
 ```
 {
   "createTime": 0,
-  "updateTime": 1652641828884,
+  "updateTime": 0,
   "name": "NOTIFICATION_send_to_customer",
   "description": "{\"description\":null,\"labels\":null}",
-  "version": 1,
+  "version": 3,
   "tasks": [
     {
       "name": "CUSTOMER_get",
@@ -20,16 +20,7 @@ Without builder:
         "customer_id": "${workflow.input.customer_id}"
       },
       "type": "SIMPLE",
-      "decisionCases": {},
-      "defaultCase": [],
-      "forkTasks": [],
-      "startDelay": 0,
-      "joinOn": [],
-      "optional": false,
-      "rateLimited": false,
-      "defaultExclusiveJoinTask": [],
-      "asyncComplete": false,
-      "loopOver": []
+      "startDelay": 0
     },
     {
       "name": "EMAIL_prepare",
@@ -40,30 +31,16 @@ Without builder:
         "name": "${get_customer.output.name}"
       },
       "type": "SIMPLE",
-      "decisionCases": {},
-      "defaultCase": [],
-      "forkTasks": [],
-      "startDelay": 0,
-      "joinOn": [],
-      "optional": false,
-      "rateLimited": false,
-      "defaultExclusiveJoinTask": [],
-      "asyncComplete": false,
-      "loopOver": []
+      "startDelay": 0
     }
   ],
   "inputParameters": [
     "{\"customer_id\":{\"value\":\"\",\"description\":\" (optional)\"}}"
   ],
-  "outputParameters": {},
   "schemaVersion": 2,
   "restartable": true,
   "workflowStatusListenerEnabled": true,
-  "ownerEmail": "example@example.local",
-  "timeoutPolicy": "ALERT_ONLY",
-  "timeoutSeconds": 0,
-  "variables": {},
-  "inputTemplate": {}
+  "timeoutSeconds": 0
 }
 ```
 
