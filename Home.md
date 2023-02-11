@@ -1,12 +1,12 @@
-Workflows in conductor are JSON objects with properties specifying the workflow name, input parameters, etc. These properties are referenced across workflows and it can become hard to maintain the correctness of these definitions when updating workflow properties. Any issues with workflow definitions will be reported at workflow registration time, but not while building the workflow definition itself.
+Workflows and Tasks in conductor are JSON objects with properties specifying the name, input parameters, etc. These properties are referenced across different workflows and it can become hard to maintain the correctness of these definitions when updating Workflow properties. Any issues with Workflow definitions will be reported at Workflow registration time, but not while building the definition itself.
 
-This library t attempts to solve this problem by representing workflows and workflow tasks as C# classes and using builders to bind their inputs and outputs.
+This library attempts to solve the problem by representing Workflows and Tasks as C# classes and using builders to bind their inputs and outputs.
 
 ## Workflow Builder
 
-Workflows are built by inheriting the *Workflow* class and overriding the *GetDefinition* method. This method should make use of the *WorkflowDefinitionBuilder* to programatically build up the workflow definition. 
+Workflows are built by inheriting the `Workflow` abstract class and overriding the `BuildDefinition` method. This method should make use of the `WorkflowDefinitionBuilder` to programatically build up the Workflow definition. 
 
-In some cases (when dealing with legacy workflows, or in cases where the builder does not yet support a specific feature of conductor) the definition can be read from a file, or by instantiating the task definition object manually. This approach should be used as a last option since it does not provide any compile time error checks.
+In some cases (when dealing with legacy workflows, or in cases where the builder does not yet support a specific feature of conductor) the definition can be read from a file, or by overriding the `GetDefinition` method. This approach should be used as a last resort since it does not provide any compile time error checks.
 
 Without builder:
 
