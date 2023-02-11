@@ -72,32 +72,23 @@ builder.AddTask(
 );
 ```
 ## Simple
-```
-public class ValidateProvisionInput : IRequest<ValidateProvisionOutput> 
-{ 
-    public dynamic Platform { get;set; }
-    public dynamic Version { get;set; }
-    public dynamic License { get;set; }
-    public dynamic Template { get;set; }   
+```csharp
+public EmailPrepareV1 EmailPrepare { get; set; }
+
+public override void BuildDefinition()
+{
+    _builder.AddTask(
+        wf => wf.EmailPrepare,
+        wf =>
+            new()
+            {
+                Address = $"{wf.WorkflowInput.FirstInput},{wf.WorkflowInput.SecondInput}",
+                Name = $"Workflow name: {NamingUtil.NameOf<StringInterpolation>()}"
+            }
+    );
+
+    _builder.SetOutput(a => new() { EmailBody = a.EmailPrepare.Output.EmailBody });
 }
-
-public class ValidateProvisionOutput { }
-
-pubic class ValidateProvision : SimpleTaskModel<ValidateProvisionInput, ValidateProvisionOutput> { }
-
-public ValidateProvision ValidateProvision { get;set; }
-
-builder.AddTask(
-    a => a.ValidateProvision,
-    b =>
-        new()
-        {
-            Platform = b.WorkflowInput.Platform,
-            Version = b.WorkflowInput.Version,
-            License = b.WorkflowInput.Licence,
-            Template = b.WorkflowInput.Template,
-        }
-);
 ```
 ## Sub Workflow
 ```
