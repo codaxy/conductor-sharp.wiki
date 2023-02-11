@@ -2,7 +2,7 @@ Workflows and Tasks in conductor are JSON objects with properties specifying the
 
 This library attempts to solve the problem by representing Workflows and Tasks as C# classes and using builders to bind their inputs and outputs.
 
-## Workflow Builder
+## Building Workflows
 
 Workflows are built by inheriting the `Workflow` abstract class and overriding the `BuildDefinition` method. This method should make use of the `WorkflowDefinitionBuilder` to programatically build up the Workflow definition. 
 
