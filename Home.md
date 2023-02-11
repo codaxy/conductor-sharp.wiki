@@ -46,7 +46,7 @@ Without builder:
 
 With builder:
 
-```
+```csharp
 public class SendCustomerNotificationInput : WorkflowInput<SendCustomerNotificationOutput>
 {
     public int CustomerId { get; set; }
