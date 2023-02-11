@@ -1,6 +1,6 @@
 Workflows in conductor are JSON objects with properties specifying the workflow name, input parameters, etc. These properties are referenced across workflows and it can become hard to maintain the correctness of these definitions when updating workflow properties. Any issues with workflow definitions will be reported at workflow registration time, but not while building the workflow definition itself.
 
-This library implements a workflow builder that attempts to solve this problem by representing workflows and workflow tasks as C# classes and using a builders to bind their inputs and outputs.
+This library t attempts to solve this problem by representing workflows and workflow tasks as C# classes and using builders to bind their inputs and outputs.
 
 ## Workflow Builder
 
