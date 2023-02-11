@@ -49,7 +49,7 @@ builder.AddTask(
 );
 ```
 ## Decision/Switch
-```
+```csharp
 public DecisionTaskModel ShouldRevertClassUpdateDecision { get;set; }
 
 builder.AddTask(
@@ -91,7 +91,7 @@ public override void BuildDefinition()
 }
 ```
 ## Sub Workflow
-```
+```csharp
 public class ProvisionServiceInput : IRequest<ProvisionServiceOutput> 
 {
     public dynamic Context { get;set }
