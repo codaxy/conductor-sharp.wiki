@@ -21,9 +21,9 @@ public override void BuildDefinition()
 ```
 > A Fork operation in conductor, lets you run a specified list of other tasks or sub workflows in parallel after the fork task. A fork task is followed by a join operation that waits on the forked tasks or sub workflows to finish. The JOIN task also collects outputs from each of the forked tasks or sub workflows.
 
-In a regular fork operation (FORK_JOIN task), the list of tasks or sub workflows that need to be forked and run in parallel are already known at the time of workflow definition creation time. However, there are cases when that list can only be determined at run-time and that is when the dynamic fork operation (FORK_JOIN_DYNAMIC task) is needed.
+> In a regular fork operation (FORK_JOIN task), the list of tasks or sub workflows that need to be forked and run in parallel are already known at the time of workflow definition creation time. However, there are cases when that list can only be determined at run-time and that is when the dynamic fork operation (FORK_JOIN_DYNAMIC task) is needed.
 
-There are three things that are needed to configure a FORK_JOIN_DYNAMIC task.
+> There are three things that are needed to configure a FORK_JOIN_DYNAMIC task.
 
 A list of tasks or sub-workflows that needs to be forked and run in parallel.
 A list of inputs to each of these forked tasks or sub-workflows
