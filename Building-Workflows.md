@@ -1,4 +1,8 @@
-## Lambda
+## Lambda/Inline
+
+**Currently the library produces LAMBDA tasks, newer versions of conductor transformed this to INLINE tasks.**
+
+LAMBDA Task executes specified Javascript code (for the example task there is no javascript specified, it should be the last parameter of the `AddTask` method). The result of the Javascript statement will be the output of the Workflow task, as `some_task.output.result`. The input parameter from this example would be accessible in the Javascript expression as `$.input`.
 ```csharp
 public LambdaTaskModel<StringTaskInput, StringTaskOutput> StringTask { get; set; }
 
