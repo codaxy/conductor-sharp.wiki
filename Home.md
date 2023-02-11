@@ -8,6 +8,37 @@ Workflows are built by inheriting the `Workflow` abstract generic class and over
 
 In some cases (when dealing with legacy workflows, or in cases where the builder does not yet support a specific feature of conductor) the definition can be read from a file, or by overriding the `GetDefinition` method. This approach should be used as a last resort since it does not provide any compile time error checks.
 
+```csharp
+public class SendCustomerNotificationInput : WorkflowInput<SendCustomerNotificationOutput>
+{
+    public int CustomerId { get; set; }
+}
+
+public class SendCustomerNotificationOutput : WorkflowOutput
+{
+    public dynamic EmailBody { get; set; }
+}
+
+[Version(3)]
+[OriginalName("NOTIFICATION_send_to_customer")]
+public class SendCustomerNotification : Workflow<SendCustomerNotification, SendCustomerNotificationInput, SendCustomerNotificationOutput>
+{
+    public SendCustomerNotification(
+        WorkflowDefinitionBuilder<SendCustomerNotification, SendCustomerNotificationInput, SendCustomerNotificationOutput> builder
+    ) : base(builder) { }
+
+    public GetCustomerHandler GetCustomer { get; set; }
+    public EmailPrepareV1 PrepareEmail { get; set; }
+
+    public override void BuildDefinition()
+    {
+        _builder.AddTask(a => a.GetCustomer, b => new() { CustomerId = b.WorkflowInput.CustomerId });
+
+        _builder.AddTask(a => a.PrepareEmail, b => new() { Address = b.GetCustomer.Output.Address, Name = b.GetCustomer.Output.Name });
+    }
+}
+```
+
 Without builder:
 
 ```json
@@ -48,38 +79,4 @@ Without builder:
   "workflowStatusListenerEnabled": true,
   "timeoutSeconds": 0
 }
-```
-
-With builder:
-
-```csharp
-public class SendCustomerNotificationInput : WorkflowInput<SendCustomerNotificationOutput>
-{
-    public int CustomerId { get; set; }
-}
-
-public class SendCustomerNotificationOutput : WorkflowOutput
-{
-    public dynamic EmailBody { get; set; }
-}
-
-[Version(3)]
-[OriginalName("NOTIFICATION_send_to_customer")]
-public class SendCustomerNotification : Workflow<SendCustomerNotification, SendCustomerNotificationInput, SendCustomerNotificationOutput>
-{
-    public SendCustomerNotification(
-        WorkflowDefinitionBuilder<SendCustomerNotification, SendCustomerNotificationInput, SendCustomerNotificationOutput> builder
-    ) : base(builder) { }
-
-    public GetCustomerHandler GetCustomer { get; set; }
-    public EmailPrepareV1 PrepareEmail { get; set; }
-
-    public override void BuildDefinition()
-    {
-        _builder.AddTask(a => a.GetCustomer, b => new() { CustomerId = b.WorkflowInput.CustomerId });
-
-        _builder.AddTask(a => a.PrepareEmail, b => new() { Address = b.GetCustomer.Output.Address, Name = b.GetCustomer.Output.Name });
-    }
-}
-
 ```
