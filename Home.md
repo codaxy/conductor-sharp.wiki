@@ -70,8 +70,6 @@ Without builder:
 With builder:
 
 ```
-var builder = new WorkflowDefinitionBuilder<SendCustomerNotification>();
-
 builder.AddTask(
     a => a.GetCustomer,
     b => new() { CustomerId = b.WorkflowInput.CustomerId }
