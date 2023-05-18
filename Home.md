@@ -88,7 +88,7 @@ As previously mentioned to add a task you must define property of certain type a
 
 Following table lists supported task types 
 
-| Task model                       | Conductor task type(   | Comment                                                |
+| Task model                       | Conductor task type    | Comment                                                |
 |----------------------------------|------------------------|--------------------------------------------------------|
 | DecisionTaskModel                | DECISION               |                                                        |
 | SimpleTaskModel                  | SIMPLE                 | TInput is task input type, TOutput is task output type |
