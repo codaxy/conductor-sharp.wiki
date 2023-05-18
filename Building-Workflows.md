@@ -38,7 +38,7 @@ The library simplifies the construction of dynamic fork joins by adding both the
 ```csharp
 public DynamicForkJoinTaskModel DynamicForkJoin { get; set; }
 
-builder.AddTask(
+_builder.AddTask(
     a => a.DynamicForkJoin,
     b =>
         new()
@@ -53,7 +53,7 @@ builder.AddTask(
 public DecisionTaskModel ShouldRevertClassUpdateDecision { get;set; }
 public TerminateTaskModel TerminateWorkflow { get;set; } 
 
-builder.AddTask(
+_builder.AddTask(
     a => a.ShouldRevertClassUpdateDecision,
     b => new() { CaseValueParam = "${original_workflow_tasks.output.tasks.update_class.status}" },
     new()
@@ -121,7 +121,7 @@ public class ProvisionService  : SubWorkflowTaskModel<ProvisionServiceInput, Pro
 
 public ProvisionService ProvisionService { get;set; }
 
-builder.AddTask(
+_builder.AddTask(
     a => a.ProvisionService,
     b => new() { Context = b.WorkflowInput.Context, ServiceSpecification = b.WorkflowInput.Specification }
 );
