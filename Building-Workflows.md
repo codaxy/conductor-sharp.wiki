@@ -126,3 +126,27 @@ builder.AddTask(
     b => new() { Context = b.WorkflowInput.Context, ServiceSpecification = b.WorkflowInput.Specification }
 );
 ``` 
+## Terminate 
+```
+public DecisionTaskModel DecisionTask { get; set; }
+public TerminateTaskModel DecisionTerminate { get; set; }
+
+_builder.AddTask(
+    wf => wf.DecisionTask,
+    wf => new() { CaseValueParam = "value" },
+    new()
+    {
+        ["value"] = builder =>
+            builder.AddTask(
+                wf => wf.DecisionTerminate,
+                wf =>
+                    new()
+                    {
+                        WorkflowOutput = new { Property = "Test" },
+                        TerminationStatus = TerminationStatus.Completed
+                    }
+            )
+    }
+);
+
+```
