@@ -86,10 +86,14 @@ Without builder:
 
 As previously mentioned to add a task you must define property of certain type and then use AddTask extension method. For each task type there is a corresponding AddTask extension method. 
 
-Following table lists supported task types
+Following table lists supported task types 
 
-| sdfasd   |        |           |   |   |
-|----------|--------|-----------|---|---|
-| asfasf   | fsafsa | asfasfasf |   |   |
-| safasfas | safasf | asfasfasf |   |   |
-|          |        |           |   |   |
+| Task model                       | Conductor task type(   | Comment                                                |
+|----------------------------------|------------------------|--------------------------------------------------------|
+| DecisionTaskModel                | DECISION               |                                                        |
+| SimpleTaskModel                  | SIMPLE                 | TInput is task input type, TOutput is task output type |
+| SubWorkflowTaskModel             | SUB_WORKFLOW           | TInput is task input type, TOutput is task output type |
+| TerminateTaskModel               | TERMINATE              |                                                        |
+| SwitchTaskModel                  | SWITCH                 |                                                        |
+| DynamicForkJoinTaskModel         | DYNAMIC_FORK_JOIN,JOIN |                                                        |
+| LambdaTaskModel<TInput, TOutput> | LAMBDA                 | TInput is task input type, TOutput is task output type |
