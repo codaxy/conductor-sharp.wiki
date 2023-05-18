@@ -127,7 +127,7 @@ _builder.AddTask(
 );
 ``` 
 ## Terminate 
-```
+```csharp
 public DecisionTaskModel DecisionTask { get; set; }
 public TerminateTaskModel DecisionTerminate { get; set; }
 
@@ -153,7 +153,7 @@ _builder.AddTask(
 
 In case support for some task is missing you can add raw tasks to builder using `AddTasks` method
 
-```
+```csharp
 _builder.AddTasks(
     new WorkflowDefinition.Task
     {
