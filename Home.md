@@ -82,4 +82,14 @@ Without builder:
   "timeoutSeconds": 0
 }
 ```
-## Specifying task input
+## Adding task to workflow
+
+As previously mentioned to add a task you must define property of certain type and then use AddTask extension method. For each task type there is a corresponding AddTask extension method. 
+
+Following table lists supported task types
+
+| sdfasd   |        |           |   |   |
+|----------|--------|-----------|---|---|
+| asfasf   | fsafsa | asfasfasf |   |   |
+| safasfas | safasf | asfasfasf |   |   |
+|          |        |           |   |   |
