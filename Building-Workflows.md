@@ -51,25 +51,42 @@ builder.AddTask(
 ## Decision/Switch
 ```csharp
 public DecisionTaskModel ShouldRevertClassUpdateDecision { get;set; }
+public TerminateTaskModel TerminateWorkflow { get;set; } 
 
 builder.AddTask(
     a => a.ShouldRevertClassUpdateDecision,
     b => new() { CaseValueParam = "${original_workflow_tasks.output.tasks.update_class.status}" },
-    (
-        "COMPLETED",
-        c =>
-            c.WithTask(
-                    d => d.RevertRegistryChange,
-                    e =>
-                        new()
-                        {
-                            Class = "${original_workflow_tasks.output.tasks.get_info.outputData.class}",
-                            ServiceId = "${original_workflow_tasks.output.tasks.get_info.outputData.id}",
-                        }
-                )
-                .WithTask(d => d.Wait, e => new() { Minutes = 1 })
-    )
+    new()
+    {
+        ["COMPLETED"] = c =>
+        {
+            c.AddTask(
+                d => d.RevertRegistryChange,
+                e =>
+                    new()
+                    {
+                        Class = "${original_workflow_tasks.output.tasks.get_info.outputData.class}",
+                        ServiceId =
+                            "${original_workflow_tasks.output.tasks.get_info.outputData.id}",
+                    }
+            );
+            c.AddTask(d => d.Wait, e => new() { Minutes = 1 });
+        },
+        DefaultCase = c =>
+        {
+            c.AddTask(
+                d => d.TerminateWorkflow,
+                e =>
+                    new()
+                    {
+                        TerminationStatus = TerminationStatus.Completed,
+                        WorkflowOutput = new { Message = "Class update was not reverted" }
+                    }
+            );
+        }
+    }
 );
+
 ```
 ## Simple
 ```csharp
