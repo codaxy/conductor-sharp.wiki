@@ -49,6 +49,7 @@ _builder.AddTask(
 );
 ```
 ## Decision/Switch
+Each decision case is specified by using indexer init syntax in C#. Default case is specified using `DefaultCase` property
 ```csharp
 public DecisionTaskModel ShouldRevertClassUpdateDecision { get;set; }
 public TerminateTaskModel TerminateWorkflow { get;set; } 
