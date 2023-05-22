@@ -97,3 +97,6 @@ Following table lists supported task types
 | SwitchTaskModel                                                    | SWITCH                 |                                                        |
 | DynamicForkJoinTaskModel                                           | DYNAMIC_FORK_JOIN,JOIN |                                                        |
 | LambdaTaskModel<TInput, TOutput>                                   | LAMBDA                 | TInput is task input type, TOutput is task output type |
+
+## Defining task type for simple tasks and subworkflows
+
