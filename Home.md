@@ -88,12 +88,12 @@ As previously mentioned to add a task you must define property of certain type a
 
 Following table lists supported task types 
 
-| Task model                       | Conductor task type    | Comment                                                |
-|----------------------------------|------------------------|--------------------------------------------------------|
-| DecisionTaskModel                | DECISION               |                                                        |
-| SimpleTaskModel                  | SIMPLE                 | TInput is task input type, TOutput is task output type |
-| SubWorkflowTaskModel             | SUB_WORKFLOW           | TInput is task input type, TOutput is task output type |
-| TerminateTaskModel               | TERMINATE              |                                                        |
-| SwitchTaskModel                  | SWITCH                 |                                                        |
-| DynamicForkJoinTaskModel         | DYNAMIC_FORK_JOIN,JOIN |                                                        |
-| LambdaTaskModel<TInput, TOutput> | LAMBDA                 | TInput is task input type, TOutput is task output type |
+| Task model                                        | Conductor task type    | Comment                                                |
+|---------------------------------------------------|------------------------|--------------------------------------------------------|
+| DecisionTaskModel                                 | DECISION               |                                                        |
+| SimpleTaskModel<TInput, TOutput>                  | SIMPLE                 | TInput is task input type, TOutput is task output type |
+| SubWorkflowTaskModel                              | SUB_WORKFLOW           | TInput is task input type, TOutput is task output type |
+| TerminateTaskModel                                | TERMINATE              |                                                        |
+| SwitchTaskModel                                   | SWITCH                 |                                                        |
+| DynamicForkJoinTaskModel                          | DYNAMIC_FORK_JOIN,JOIN |                                                        |
+| LambdaTaskModel<TInput, TOutput>                  | LAMBDA                 | TInput is task input type, TOutput is task output type |
