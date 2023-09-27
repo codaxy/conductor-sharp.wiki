@@ -100,6 +100,20 @@ Following table lists supported task types
 | TaskRequestHandler<TInput, TOutput>                                | SIMPLE                 | Using handlers directly is supported as well     |
 
 
+For each task type there is corresponding `AddTask` method on `WorkflowDefinitionBuilder` which is used to specify task in workflow. Here is an example how to add task and specify its input properties:
+
+```
+_builder.AddTask(
+        wf => wf.EmailPrepare,
+        wf =>
+            new()
+            {
+                Address = $"{wf.WorkflowInput.FirstInput},{wf.WorkflowInput.SecondInput}",
+            }
+    );
+```
+
+
 ## Defining task type for simple tasks, subworkflows and lambda tasks
 
 Usually `SimpleTaskModel` and `SubWorkflowTaskModel` are inherited since `OriginalName` attribute can be applied on a concrete class. This original name is then used when generating corresponding SIMPLE and SUB_WORKFLOW tasks. The same does not need to be done for lambda tasks since it is a system task. 
@@ -179,4 +193,21 @@ Note the usage of `Version` attribute. Workflows in conductor are identified by 
 ```
 
 Although LAMBDA tasks can return any javascript type, in ConductorSharp `LambdaTaskModel` expects lambda tasks to return object with properties contained in `TOutput` class which is used with `LambdaTaskModel`. Make sure property names match i.e. javascript lambda must return snake_case properties(unless output property is renamed). The same holds for input properties.
+
+## Task input specification
+
+In conductor task inputs in workflow are specified using conductor expressions which have the following format: `${SOURCE.input/output.JSONPath}`.
+SOURCE can be 'workflow' or task reference name in workflow definition, input/output can refer to input of the workflow or output of the task.
+JSONPath is used to traverse the input/output object.
+
+ConductorSharp generates these expressions when writing workflows. Here is an example of a single input specification contained in AddTask
+
+_builder.AddTask(
+        wf => wf.EmailPrepare,
+        wf =>
+            new()
+            {
+                Address = $"{wf.WorkflowInput.FirstInput},{wf.WorkflowInput.SecondInput}",
+            }
+    );
 
