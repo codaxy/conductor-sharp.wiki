@@ -165,8 +165,4 @@ Example usage of `LambdaTaskModel` in workflow
    }
 ```
 
-Although LAMBDA tasks can return any javascript type, in ConductorSharp `LambdaTaskModel` expects lambda tasks to return object with properties contained in `TOutpu`t class which is used with `LambdaTaskModel`. Make sure property names match i.e. javascript lambda must return snake_case properties(unless output property is renamed). Same holds for input properties.
-
-
-
-
+Although LAMBDA tasks can return any javascript type, in ConductorSharp `LambdaTaskModel` expects lambda tasks to return object with properties contained in `TOutput` class which is used with `LambdaTaskModel`. Make sure property names match i.e. javascript lambda must return snake_case properties(unless output property is renamed). Same holds for input properties.
