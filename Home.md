@@ -118,6 +118,7 @@ public partial class EmailPrepareV1Input : IRequest<EmailPrepareV1Output>
 
 public partial class EmailPrepareV1Output
 {
+    [JsonProperty("example_body")
     public object EmailBody { get; set; }
 }
 
