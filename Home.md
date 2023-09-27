@@ -126,7 +126,7 @@ public partial class EmailPrepareV1Output
 public partial class EmailPrepareV1 : SimpleTaskModel<EmailPrepareV1Input, EmailPrepareV1Output> { }
 ```
 
-Example `SubWorkflowTaskModel`
+Example `SubWorkflowTaskModel` definition
 
 ```
 public class VersionSubworkflowInput : IRequest<VersionSubworkflowOutput> { }
