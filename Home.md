@@ -4,7 +4,7 @@ This library attempts to solve the problem by representing Workflows and Tasks a
 
 ## Building Workflows
 
-Workflows are built by inheriting the `Workflow` abstract generic class and overriding the `BuildDefinition` method. This method should make use of the `WorkflowDefinitionBuilder` to programatically build up the Workflow definition. The class is parameterized with the Workflow input, Workflow output and the concrete Workflow class (see example below).
+Workflows are built by inheriting the `Workflow` abstract generic class and overriding the `BuildDefinition` method. This method should make use of the `WorkflowDefinitionBuilder` to programmatically build up the Workflow definition. The class is parameterized with the Workflow input, Workflow output and the concrete Workflow class (see example below).
 
 In some cases (when dealing with legacy workflows, or in cases where the builder does not yet support a specific feature of conductor) the definition can be read from a file, or by overriding the `GetDefinition` method. This approach should be used as a last resort since it does not provide any compile time error checks.
 
@@ -104,7 +104,7 @@ Following table lists supported task types
 
 Usually `SimpleTaskModel` and `SubWorkflowTaskModel` are inherited since `OriginalName` attribute can be applied on a concrete class. This original name is then used when generating corresponding SIMPLE and SUB_WORKFLOW tasks. The same does not need to be done for lambda tasks since it is a system task. 
 
-`TInput` and `TOutput` contain properties that are used during generation of task input specification in workflow defintion(i.e. conductor expressions `input_prop = ${task_reference_name.output.output_prop}`. By default, PascalCase properties are renamed to snake_case. This can be overridden by specifying Netwonsoft `[JsonProperty]` on input/output property of corresponding `TInput`/`TOutput` class
+`TInput` and `TOutput` contain properties that are used during generation of task input specification in workflow definition (i.e. conductor expressions `input_prop = ${task_reference_name.output.output_prop}`). By default, PascalCase properties are renamed to snake_case. This can be overridden by specifying Netwonsoft `[JsonProperty]` on input/output property of corresponding `TInput`/`TOutput` class
 
 ### Example `SimpleTaskModel` definition:
 
