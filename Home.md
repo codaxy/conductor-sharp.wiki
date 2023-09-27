@@ -100,7 +100,7 @@ Following table lists supported task types
 | TaskRequestHandler<TInput, TOutput>                                | SIMPLE                 | Using handlers directly is supported as well     |
 
 
-For each task type there is corresponding `AddTask` method on `WorkflowDefinitionBuilder` which is used to specify task in workflow. Here is an example how to add task and specify its input properties:
+For each task type there is corresponding `AddTask` method on `WorkflowDefinitionBuilder` which is used to specify task in workflow. Here is an example how to add task and specify its input properties
 
 ```
 _builder.AddTask(
@@ -122,7 +122,7 @@ Usually `SimpleTaskModel` and `SubWorkflowTaskModel` are inherited since `Origin
 
 ### Example `SimpleTaskModel` definition:
 
-```
+```csharp
 public partial class EmailPrepareV1Input : IRequest<EmailPrepareV1Output>
 {
     public object Address { get; set; }
@@ -141,7 +141,7 @@ public partial class EmailPrepareV1 : SimpleTaskModel<EmailPrepareV1Input, Email
 
 ### Example `SubWorkflowTaskModel` definition
 
-```
+```csharp
 public class VersionSubworkflowInput : IRequest<VersionSubworkflowOutput> { }
 
 public class VersionSubworkflowOutput { }
@@ -155,7 +155,7 @@ Note the usage of `Version` attribute. Workflows in conductor are identified by 
 
 ### Example usage of `LambdaTaskModel` in workflow 
 
-```
+```csharp
    public class StringAdditionInput : WorkflowInput<StringAdditionOutput>
    {
        public string Input { get; set; }
@@ -200,14 +200,22 @@ In conductor task inputs in workflow are specified using conductor expressions w
 SOURCE can be 'workflow' or task reference name in workflow definition, input/output can refer to input of the workflow or output of the task.
 JSONPath is used to traverse the input/output object.
 
-ConductorSharp generates these expressions when writing workflows. Here is an example of a single input specification contained in AddTask
+ConductorSharp generates these expressions when writing workflows. Here is an example of input specification
+```csharp
+wf =>
+    new PrepareEmailRequest
+    {
+        CustomerName = $"{wf.GetCustomer.Output.FirstName} {wf.GetCustomer.Output.LastName}",
+        Address = wf.WorkflowInput.Address
+    }
+```
+This is converted to the following conductor input parameters specification
 
-_builder.AddTask(
-        wf => wf.EmailPrepare,
-        wf =>
-            new()
-            {
-                Address = $"{wf.WorkflowInput.FirstInput},{wf.WorkflowInput.SecondInput}",
-            }
-    );
+```json
+"inputParameters": {
+        "customer_name": "${get_customer.output.first_name} ${get_customer.output.last_name}",
+        "address": "${workflow.input.address}",
+      }
+```
+
 
