@@ -126,6 +126,18 @@ public partial class EmailPrepareV1Output
 public partial class EmailPrepareV1 : SimpleTaskModel<EmailPrepareV1Input, EmailPrepareV1Output> { }
 ```
 
+Example `SubWorkflowTaskModel`
+
+```
+public class VersionSubworkflowInput : IRequest<VersionSubworkflowOutput> { }
+
+public class VersionSubworkflowOutput { }
+
+[OriginalName("TEST_subworkflow")]
+[Version(3)]
+public class VersionSubworkflow : SubWorkflowTaskModel<VersionSubworkflowInput, VersionSubworkflowOutput> { }
+```
+
 Example usage of `LambdaTaskModel` in workflow 
 
 ```
