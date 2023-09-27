@@ -107,6 +107,22 @@ Usually SimpleTaskModel and SubWorkflow task models are inherited since `Origina
 
 Example:
 
+```
+public partial class EmailPrepareV1Input : IRequest<EmailPrepareV1Output>
+{
+    public object Address { get; set; }
+    public object Name { get; set; }
+}
+
+public partial class EmailPrepareV1Output
+{
+    public object EmailBody { get; set; }
+}
+
+[OriginalName("EMAIL_prepare")]
+public partial class EmailPrepareV1 : SimpleTaskModel<EmailPrepareV1Input, EmailPrepareV1Output> { }
+```
+
 
 
 
