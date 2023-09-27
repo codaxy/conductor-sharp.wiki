@@ -106,7 +106,7 @@ Usually `SimpleTaskModel` and `SubWorkflowTaskModel` are inherited since `Origin
 
 `TInput` and `TOutput` contain properties that are used during generation of task input specification in workflow defintion(i.e. conductor expressions `input_prop = ${task_reference_name.output.output_prop}`. By default, PascalCase properties are renamed to snake_case. This can be overridden by specifying Netwonsoft `[JsonProperty]` on input/output property of corresponding `TInput`/`TOutput` class
 
-Example `SimpleTaskModel` definition:
+### Example `SimpleTaskModel` definition:
 
 ```
 public partial class EmailPrepareV1Input : IRequest<EmailPrepareV1Output>
@@ -125,7 +125,7 @@ public partial class EmailPrepareV1Output
 public partial class EmailPrepareV1 : SimpleTaskModel<EmailPrepareV1Input, EmailPrepareV1Output> { }
 ```
 
-Example `SubWorkflowTaskModel` definition
+### Example `SubWorkflowTaskModel` definition
 
 ```
 public class VersionSubworkflowInput : IRequest<VersionSubworkflowOutput> { }
@@ -139,7 +139,7 @@ public class VersionSubworkflow : SubWorkflowTaskModel<VersionSubworkflowInput, 
 
 Note the usage of `Version` attribute. Workflows in conductor are identified by name,version pair. If not specified then version 1 will be used when generating subworkflow task definition.
 
-Example usage of `LambdaTaskModel` in workflow 
+### Example usage of `LambdaTaskModel` in workflow 
 
 ```
    public class StringAdditionInput : WorkflowInput<StringAdditionOutput>
@@ -178,4 +178,5 @@ Example usage of `LambdaTaskModel` in workflow
    }
 ```
 
-Although LAMBDA tasks can return any javascript type, in ConductorSharp `LambdaTaskModel` expects lambda tasks to return object with properties contained in `TOutput` class which is used with `LambdaTaskModel`. Make sure property names match i.e. javascript lambda must return snake_case properties(unless output property is renamed). Same holds for input properties.
+Although LAMBDA tasks can return any javascript type, in ConductorSharp `LambdaTaskModel` expects lambda tasks to return object with properties contained in `TOutput` class which is used with `LambdaTaskModel`. Make sure property names match i.e. javascript lambda must return snake_case properties(unless output property is renamed). The same holds for input properties.
+
