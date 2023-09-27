@@ -138,6 +138,8 @@ public class VersionSubworkflowOutput { }
 public class VersionSubworkflow : SubWorkflowTaskModel<VersionSubworkflowInput, VersionSubworkflowOutput> { }
 ```
 
+Note the usage of `Version` attribute. Workflows in conductor are identified by name,version pair. If not specified then version 1 will be used when generating subworkflow task definition.
+
 Example usage of `LambdaTaskModel` in workflow 
 
 ```
