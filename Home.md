@@ -98,7 +98,17 @@ Following table lists supported task types
 | DynamicForkJoinTaskModel                                           | DYNAMIC_FORK_JOIN,JOIN | Generates DYNAMIC_FORK_JOIN followed by JOIN                                           |
 | LambdaTaskModel<TInput, TOutput>                                   | LAMBDA                 | TInput is task input type, TOutput is task output type |
 
+| TaskRequestHandler<TInput, TOutput>                                | SIMPLE                 | Using handlers directly is supported as well     |
+
+
 ## Defining task type for simple tasks, subworkflows and lambda tasks
+
+Usually SimpleTaskModel and SubWorkflow task models are inherited since `OriginalName` attribute can be applied on concrete class. This original name is then used when generating corresponding SIMPLE and SUB_WORKFLOW tasks.
+
+Example:
+
+
+
 
 
 
