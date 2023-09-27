@@ -107,7 +107,7 @@ Usually `SimpleTaskModel` and `SubWorkflowTaskModel` are inherited since `Origin
 
 `TInput` and `TOutput` contain properties that are used during generation of task input specification in workflow defintion(i.e. conductor expressions `input_prop = ${task_reference_name.output.output_prop}`. By default, PascalCase properties are renamed to snake_case. This can be overridden by specifying Netwonsoft `[JsonProperty]` on input/output property of corresponding `TInput`/`TOutput` class
 
-Example:
+Example `SimpleTaskModel` definition:
 
 ```
 public partial class EmailPrepareV1Input : IRequest<EmailPrepareV1Output>
@@ -125,4 +125,48 @@ public partial class EmailPrepareV1Output
 [OriginalName("EMAIL_prepare")]
 public partial class EmailPrepareV1 : SimpleTaskModel<EmailPrepareV1Input, EmailPrepareV1Output> { }
 ```
+
+Example usage of `LambdaTaskModel` in workflow 
+
+```
+   public class StringAdditionInput : WorkflowInput<StringAdditionOutput>
+   {
+       public string Input { get; set; }
+   }
+
+   public class StringAdditionOutput : WorkflowOutput { }
+
+   [OriginalName("string_addition")]
+   public class StringAddition : Workflow<StringAddition, StringAdditionInput, StringAdditionOutput>
+   {
+       public StringAddition(WorkflowDefinitionBuilder<StringAddition, StringAdditionInput, StringAdditionOutput> builder) : base(builder) { }
+
+       public class StringTaskOutput { public string Output { get; set; } }
+
+       public class StringTaskInput : IRequest<StringTaskOutput>
+       {
+           public string Input { get; set; }
+       }
+
+       public LambdaTaskModel<StringTaskInput, StringTaskOutput> StringTask { get; set; }
+
+       public override void BuildDefinition()
+       {
+           _builder.AddTask(
+               wf => wf.StringTask,
+               wf =>
+                   new()
+                   {
+                       Input = wf.WorkflowInput.Input
+                   },
+               "return {output: $.input + '_example_string'}"
+           );
+       }
+   }
+```
+
+Although LAMBDA tasks can return any javascript type, in ConductorSharp `LambdaTaskModel` expects lambda tasks to return object with properties contained in `TOutpu`t class which is used with `LambdaTaskModel`. Make sure property names match i.e. javascript lambda must return snake_case properties(unless output property is renamed). Same holds for input properties.
+
+
+
 
