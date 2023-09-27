@@ -103,7 +103,9 @@ Following table lists supported task types
 
 ## Defining task type for simple tasks, subworkflows and lambda tasks
 
-Usually SimpleTaskModel and SubWorkflow task models are inherited since `OriginalName` attribute can be applied on concrete class. This original name is then used when generating corresponding SIMPLE and SUB_WORKFLOW tasks.
+Usually `SimpleTaskModel` and `SubWorkflowTaskModel` are inherited since `OriginalName` attribute can be applied on a concrete class. This original name is then used when generating corresponding SIMPLE and SUB_WORKFLOW tasks. The same does not need to be done for lambda tasks since it is a system task. 
+
+`TInput` and `TOutput` contain properties that are used during generation of task input specification in workflow defintion(i.e. conductor expressions `input_prop = ${task_reference_name.output.output_prop}`. By default, PascalCase properties are renamed to snake_case. This can be overridden by specifying Netwonsoft `[JsonProperty]` on input/output property of corresponding `TInput`/`TOutput` class
 
 Example:
 
@@ -122,14 +124,4 @@ public partial class EmailPrepareV1Output
 [OriginalName("EMAIL_prepare")]
 public partial class EmailPrepareV1 : SimpleTaskModel<EmailPrepareV1Input, EmailPrepareV1Output> { }
 ```
-
-
-
-
-
-
-
-
-
-
 
