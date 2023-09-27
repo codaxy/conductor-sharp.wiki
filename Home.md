@@ -95,10 +95,14 @@ Following table lists supported task types
 | SubWorkflowTaskModel<TInput, TOutput>                              | SUB_WORKFLOW           | TInput is task input type, TOutput is task output type |
 | TerminateTaskModel                                                 | TERMINATE              |                                                        |
 | SwitchTaskModel                                                    | SWITCH                 |                                                        |
-| DynamicForkJoinTaskModel                                           | DYNAMIC_FORK_JOIN,JOIN |                                                        |
+| DynamicForkJoinTaskModel                                           | DYNAMIC_FORK_JOIN,JOIN | Generates DYNAMIC_FORK_JOIN followed by JOIN                                           |
 | LambdaTaskModel<TInput, TOutput>                                   | LAMBDA                 | TInput is task input type, TOutput is task output type |
 
 ## Defining task type for simple tasks, subworkflows and lambda tasks
+
+
+
+
 
 
 
