@@ -223,21 +223,77 @@ In some scenarios input/output parameters can be of the different type. In that 
 
 Following input specification:
 ```csharp
-_builder.AddTask(
-    wf => wf.PrepareEmail,
-    wf =>
-        new PrepareEmailRequest
-        {
-            CustomerName = ((FullName)wf.GetCustomer.Output.Name).FirstName,
-            Address = (string)wf.GetCustomer.Output.Address
-        }
-);
+wf =>
+    new PrepareEmailRequest
+    {
+        CustomerName = ((FullName)wf.GetCustomer.Output.Name).FirstName,
+        Address = (string)wf.GetCustomer.Output.Address
+    }
 ```
 is translated to:
 ```json
 "inputParameters": {
   "customer_name": "${get_customer.output.name.first_name}",
   "address": "${get_customer.output.address}"
+}
+```
+
+
+### Arrays
+
+Array initialization is supported as well
+
+Following input specification:
+```csharp
+wf =>
+    new()
+    {
+        Integers = new[] { 1, 2, 3 },
+        TestModelList = new List<ArrayTaskInput.TestModel>
+        {
+            new ArrayTaskInput.TestModel { String = wf.Input.TestValue },
+            new ArrayTaskInput.TestModel { String = "List2" }
+        },
+        Models = new[]
+        {
+            new ArrayTaskInput.TestModel { String = "Test1" },
+            new ArrayTaskInput.TestModel { String = "Test2" }
+        },
+        Objects = new dynamic[] { new { AnonymousObjProp = "Prop" }, new { Test = "Prop" } }
+    }
+```
+is translated to:
+```json
+"inputParameters": {
+  "integers": [
+    1,
+    2,
+    3
+  ],
+  "test_model_list": [
+    {
+      "string": "${workflow.input.test_value}"
+    },
+    {
+      "string": "List2"
+    }
+  ],
+  "models": [
+    {
+      "string": "Test1"
+    },
+    {
+      "string": "Test2"
+    }
+  ],
+  "objects": [
+    {
+      "anonymous_obj_prop": "Prop"
+    },
+    {
+      "test": "Prop"
+    }
+  ]
 }
 ```
 
