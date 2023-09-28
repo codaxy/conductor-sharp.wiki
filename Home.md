@@ -361,3 +361,50 @@ is translated to:
 ```
 
 
+### Workflow name
+It is possible to embed the name of any workflow in task input specification.
+
+Following input specification:
+```csharp
+wf =>
+    new()
+    {
+        Name = $"Workflow name: {NamingUtil.NameOf<StringInterpolation>()}"
+        WfName = NamingUtil.Nameof<StringInterpolation>()
+    }
+```
+is translated to:
+```json
+"inputParameters": {,
+  "name": "Workflow name: TEST_StringInterpolation"
+  "wf_name": "Test_StringInterpolation"
+}
+```
+`StringInterpolation` has an attribute `[OriginalName("TEST_StringInterpolation")]` applied.
+### String concatenation
+
+String concatenation is supported.
+Also, it is possible to concatenate strings with numbers, input/output parameters, and interpolation strings
+
+Following input specification:
+```csharp
+wf =>
+    new()
+    {
+        Input =
+            1
+            + "Str_"
+            + "2Str_"
+            + wf.WorkflowInput.Input
+            + $"My input: {wf.WorkflowInput.Input}"
+            + NamingUtil.NameOf<StringAddition>()
+            + 1
+    }
+```
+is translated to:
+```json
+"inputParameters": {
+  "input": "1Str_2Str_${workflow.input.input}My input: ${workflow.input.input}string_addition1",
+}
+```
+`StringAddition` has an attribute `[OriginalName("string_addition")]` applied.
