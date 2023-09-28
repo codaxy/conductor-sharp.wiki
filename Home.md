@@ -301,7 +301,7 @@ is translated to:
 ### Object initialization
 
 Object initialization is supported.  
-Anonymous objects are supported when initializing sub properties.
+Anonymous objects are supported when initializing sub-properties.
 
 Following input specification:
 
@@ -338,6 +338,26 @@ is translated to:
   }
 }
 ```
+### Indexing
 
+Dictionary indexing is supported
+Indexing using indexer is currently not supported.
+
+```csharp
+wf =>
+    new()
+    {
+        CustomerName = wf.WorkflowInput.Dictionary["test"].CustomerName,
+        Address = wf.WorkflowInput.DoubleDictionary["test"]["address"]
+    }
+```
+
+is translated to:
+```json
+"inputParameters": {
+  "customer_name": "${workflow.input.dictionary['test'].customer_name}",
+  "address": "${workflow.input.double_dictionary['test']['address']}"
+}
+```
 
 
