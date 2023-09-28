@@ -218,4 +218,27 @@ This is converted to the following conductor input parameters specification
       }
 ```
 
+### Casting
+In some scenarios input/output parameters can be of the different type. In that case casting can be used.
+
+Following input specification:
+```csharp
+_builder.AddTask(
+    wf => wf.PrepareEmail,
+    wf =>
+        new PrepareEmailRequest
+        {
+            CustomerName = ((FullName)wf.GetCustomer.Output.Name).FirstName,
+            Address = (string)wf.GetCustomer.Output.Address
+        }
+);
+```
+is translated to:
+```json
+"inputParameters": {
+  "customer_name": "${get_customer.output.name.first_name}",
+  "address": "${get_customer.output.address}"
+}
+```
+
 
