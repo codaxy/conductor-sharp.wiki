@@ -340,8 +340,8 @@ is translated to:
 ```
 ### Indexing
 
-Dictionary indexing is supported
-Indexing using indexer is currently not supported.
+Dictionary indexing is supported\
+Indexing using an indexer is currently not supported.
 
 ```csharp
 wf =>
