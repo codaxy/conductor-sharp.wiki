@@ -340,8 +340,8 @@ is translated to:
 ```
 ### Indexing
 
-Dictionary indexing is supported\
-Indexing using an indexer is currently not supported.
+[Dictionary](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2?view=net-7.0) indexing is supported.\
+Indexing using an indexer on arbitrary type is currently not supported.
 
 ```csharp
 wf =>
@@ -384,7 +384,7 @@ is translated to:
 ### String concatenation
 
 String concatenation is supported.
-Also, it is possible to concatenate strings with numbers, input/output parameters, and interpolation strings
+Also, it is possible to concatenate strings with numbers, input/output parameters and interpolation strings.
 
 Following input specification:
 ```csharp
