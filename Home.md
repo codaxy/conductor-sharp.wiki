@@ -239,9 +239,10 @@ is translated to:
 ```
 
 
-### Arrays
+### Array initalization
 
-Array initialization is supported as well
+Array initialization is supported.
+Array can be typed or dynamic.
 
 Following input specification:
 ```csharp
@@ -296,5 +297,47 @@ is translated to:
   ]
 }
 ```
+
+### Object initialization
+
+Object initialization is supported.  
+Anonymous objects are supported when initializing sub properties.
+
+Following input specification:
+
+```csharp
+wf =>
+    new()
+    {
+        NestedObjects = new TestModel
+        {
+            Integer = 1,
+            String = "test",
+            Object = new TestModel
+            {
+                Integer = 1,
+                String = "string",
+                Object = new { NestedInput = "1" }
+            }
+        },
+    }
+```
+is translated to:
+```json
+"inputParameters": {
+  "nested_objects": {
+    "integer": 1,
+    "string": "test",
+    "object": {
+      "integer": 1,
+      "string": "string",
+      "object": {
+        "nested_input": "1"
+      }
+    }
+  }
+}
+```
+
 
 
