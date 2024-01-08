@@ -6,6 +6,7 @@ This library attempts to solve the problem by representing Workflows and Tasks a
 
 Workflows are built by inheriting the `Workflow` abstract generic class and overriding the `BuildDefinition` method. This method should make use of the `WorkflowDefinitionBuilder` to programmatically build up the Workflow definition. The class is parameterized with the Workflow input, Workflow output and the concrete Workflow class (see example below).
 
+**Remove this**
 In some cases (when dealing with legacy workflows, or in cases where the builder does not yet support a specific feature of conductor) the definition can be read from a file, or by overriding the `GetDefinition` method. This approach should be used as a last resort since it does not provide any compile time error checks.
 
 Workflows are made up of Tasks, these can be SubWorkflows (other Workflows defined on Conductor), simple worker Tasks, and system Tasks. Adding tasks to Workflows is done by adding properties to the concrete Workflow class and using those as inputs for the `AddTask` method of the `WorkflowDefinitionBuilder`. These properties must be of type supported by one of the Builders defined. Builders are added by creating extensions for the `WorkflowDefinitionBuilder` class, the library provides the most commonly used ones, but new ones can be added.
