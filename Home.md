@@ -98,7 +98,11 @@ Following table lists supported task types
 | SwitchTaskModel                                                    | SWITCH                 |                                                        |
 | DynamicForkJoinTaskModel                                           | DYNAMIC_FORK_JOIN,JOIN | Generates DYNAMIC_FORK_JOIN followed by JOIN           |                                
 | LambdaTaskModel<TInput, TOutput>                                   | LAMBDA                 | TInput is task input type, TOutput is task output type |
-| TaskRequestHandler<TInput, TOutput>                                | SIMPLE                 | Using handlers directly is supported as well     |
+| TaskRequestHandler<TInput, TOutput>                                | SIMPLE                 | Using handlers directly is supported as well           |
+| WaitTaskModel                                                      | WAIT                   |                                                        |
+| HumanTaskModel                                                     | HUMAN                  |                                                        |
+| JsonJqTransformTaskModel                                           | JSON_JQ_TRANSFORM      |                                                        |
+| DynamicTaskModel                                                   | DYNAMIC                |                                                        |
 
 
 For each task type there is corresponding `AddTask` method on `WorkflowDefinitionBuilder` which is used to specify task in workflow. Here is an example how to add task and specify its input properties
