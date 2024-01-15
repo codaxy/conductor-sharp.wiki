@@ -1,23 +1,42 @@
-This project makes use of the *Autofac* library to handle dependency injection and provides some extension methods to handle task and workflow registration.
+This project provides extension methods that register API services or handle task and workflow registration.
 
-## Conductor Client/Engine Background Service
-Extension methods for the container builder provide a way to add ConductorSharp task, worker registration and task polling to you project in just a few lines.
+## Conductor Client/Engine Registration
 ```
-public void ConfigureContainer(ContainerBuilder builder)
-{
-    ...
-    builder.AddWorkflowEngine(
-            baseUrl: Configuration.GetValue<string>("ConductorConfig:BaseUrl"),
-            apiPath: Configuration.GetValue<string>("ConductorConfig:ApiUrl"),
-        )
-        .AddExecutionManager(
-            maxConcurrentWorkers: Configuration.GetValue<int>("ConductorConfig:MaxConcurrentWorkers"),
-            sleepInterval: Configuration.GetValue<int>("ConductorConfig:SleepInterval"),
-            longPollInterval: Configuration.GetValue<int>("ConductorConfig:LongPollInterval"),
-            domain: Configuration.GetValue<string>("ConductorConfig:WorkerDomain")
-        );
-}
+ services
+    .AddConductorSharp(
+        baseUrl: configuration.GetValue<string>("Conductor:BaseUrl"),
+        apiPath: configuration.GetValue<string>("Conductor:ApiUrl"),
+        preventErrorOnBadRequest: configuration.GetValue<bool>("Conductor:PreventErrorOnBadRequest")
+    )
+    .AddExecutionManager(
+        maxConcurrentWorkers: configuration.GetValue<int>("Conductor:MaxConcurrentWorkers"),
+        sleepInterval: configuration.GetValue<int>("Conductor:SleepInterval"),
+        longPollInterval: configuration.GetValue<int>("Conductor:LongPollInterval"),
+        domain: configuration.GetValue<string>("Conductor:WorkerDomain"),
+        handlerAssemblies: typeof(Program).Assembly
+    )
+    .SetHealthCheckService<FileHealthService>()
+    .AddPipelines(pipelines =>
+    {
+        pipelines.AddContextLogging();
+        pipelines.AddRequestResponseLogging();
+        pipelines.AddValidation();
+    });
+
 ```
+
+`AddConductorSharp` registers several services used to access Conductor API. The following interfaces can be requested via DI:
+- `IAdminService`
+- `IEventService`
+- `IHealthService`
+- `IMetadataService`
+- `IQueueAdminService`
+- `IWorkflowBulkService`
+- `IWorkflowService`
+- `ITaskService`
+
+These interfaces correspond to Conductor Swagger sections. 
+
 These extension methods add a background service that will poll conductor for tasks handled by the application and execute them concurrently.
 
 ## Task/Wokflow Registration
