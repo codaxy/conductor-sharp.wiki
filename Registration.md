@@ -37,7 +37,8 @@ This project provides extension methods that register API services or handle tas
 
 These interfaces correspond to Conductor Swagger sections. 
 
-These extension methods add a background service that will poll conductor for tasks handled by the application and execute them concurrently.
+`AddExecutionManager` registers a background service that will poll Conductor for tasks handled by the application and execute them concurrently.
+It allows us to write `ITaskRequstHandler`(derived from MediatR `IRequestHandler`) classes which correspond to task workers. Since library uses MediatR library to represent workers we must specify list of assemblies where all `IRequestHandler` classes are located.
 
 ## Task/Wokflow Registration
 Registering of tasks and workflows to conductor is done by registering the workflow and worker classes to dependency injection. At runtime all the registrations are resolved and requests are made to Conductor to add the workflows and tasks.
