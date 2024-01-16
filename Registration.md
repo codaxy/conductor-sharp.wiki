@@ -51,9 +51,9 @@ Library provides following implementations:
 
 `AddPipelines` is used to add MediatR behaviors to task execution pipeline. The library provides several methods which add MediatR behaviors behind the scenes:
 
-- `AddContextLogging()` // Workflow context logging(workflow id, task id, ...)
-- `AddRequestResponseLogging()` // Request, response and execution time logging 
-- `AddValidation()` // Performs validation of `System.ComponentModel.DataAnnotations` attributes
+- `AddContextLogging()` - Workflow context logging(workflow id, task id, ...)
+- `AddRequestResponseLogging()` - Request, response and execution time logging 
+- `AddValidation()`- Performs validation of `System.ComponentModel.DataAnnotations` attributes
 
 ## Task/Wokflow Registration
 Registering of tasks and workflows to conductor is done by registering the workflow and worker classes to dependency injection. At runtime all the registrations are resolved and requests are made to Conductor to add the workflows and tasks.
