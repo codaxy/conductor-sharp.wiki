@@ -1,6 +1,8 @@
 This project provides extension methods that register API services or handle task and workflow registration.
 
 ## Conductor Client/Engine Registration
+Registration example: 
+
 ```csharp
  services
     .AddConductorSharp(
