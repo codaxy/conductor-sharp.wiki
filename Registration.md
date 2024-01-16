@@ -27,6 +27,8 @@ Registration example:
 
 ```
 
+Not all methods are required. For example using execution manager (added with `AddExecutionManager()` method) without adding client (added with `AddConductorSharp()` method) is not allowed.
+
 `AddConductorSharp` registers several services used to access Conductor API. The following interfaces can be requested via DI:
 - `IAdminService`
 - `IEventService`
