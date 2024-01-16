@@ -1,7 +1,7 @@
 This project provides extension methods that register API services or handle task and workflow registration.
 
 ## Conductor Client/Engine Registration
-```
+```csharp
  services
     .AddConductorSharp(
         baseUrl: configuration.GetValue<string>("Conductor:BaseUrl"),
@@ -43,22 +43,12 @@ It allows us to write `ITaskRequstHandler`(derived from MediatR `IRequestHandler
 ## Task/Wokflow Registration
 Registering of tasks and workflows to conductor is done by registering the workflow and worker classes to dependency injection. At runtime all the registrations are resolved and requests are made to Conductor to add the workflows and tasks.
 
-
-
+```csharp
+services.RegisterWorkerTask<GetCustomerHandler>(); 
+services.RegisterWorkflow<SendCustomerNotification>();
 ```
-protected override void Load(ContainerBuilder builder)
-{
-    base.Load(builder);
-    builder.RegisterWorkerTask<ExampleTaskOne>();
-    builder.RegisterWorkerTask<ExampleTaskTwo>(
-    options =>
-    {
-        options.ConcurrentExecLimit = 1;
-    });
-    builder.RegisterWorkflow<ExampleWorkflowOne>();
-    builder.RegisterWorkflow<ExampleWorkflowTwo>();
-}
-```
+`RegisterWorkerTask` accepts delegate which can be used to configure task options like retry policy and timeouts.
+
 ## Naming
 Workflow and task names are generated from class names, or using the *OriginalName* custom attribute.
 
