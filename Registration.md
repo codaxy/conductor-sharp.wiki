@@ -40,13 +40,20 @@ Registration example:
 These interfaces correspond to Conductor Swagger sections. 
 
 `AddExecutionManager` registers a background service that will poll Conductor for tasks handled by the application and execute them concurrently.
-It allows us to write `ITaskRequstHandler`(derived from MediatR `IRequestHandler`) classes which correspond to task workers. Since library uses MediatR library to represent workers we must specify list of assemblies where all `IRequestHandler` classes are located.
+It allows us to write `ITaskRequstHandler`(derived from MediatR `IRequestHandler`) classes which correspond to task workers. Since library uses MediatR library to represent workers we must specify list of assemblies where all `IRequestHandler` classes are located. Tasks and workflows are registered by background service on startup.
+
+When the application is running in a Docker/Kubernetes environment it can be useful to know if the application is healthy. This is either implemented using "health" endpoint or by testing for file existence on filesystem.
+Since deployment of workflows can fail due to various reasons or Conductor itself becomes unavailable library provides the ability to specify health behavior by using `SetHealthCheckService` method.
+
+Library provides following implementations:
+- `FileHealthService` - It creates the file if deployment is successful
+- `InMemoryHealthService` - It sets in memory variable if deployment is successful
 
 `AddPipelines` is used to add MediatR behaviors to task execution pipeline. The library provides several methods which add MediatR behaviors behind the scenes:
 
-- `AddContextLogging() // Workflow context logging(workflow id, task id, ...)`
-- pipelines.AddRequestResponseLogging() // Request, response and execution time logging 
-- pipelines.AddValidation(); // Performs validation of `System.ComponentModel.DataAnnotations` attributes
+- `AddContextLogging()` // Workflow context logging(workflow id, task id, ...)
+- `AddRequestResponseLogging()` // Request, response and execution time logging 
+- `AddValidation()` // Performs validation of `System.ComponentModel.DataAnnotations` attributes
 
 ## Task/Wokflow Registration
 Registering of tasks and workflows to conductor is done by registering the workflow and worker classes to dependency injection. At runtime all the registrations are resolved and requests are made to Conductor to add the workflows and tasks.
