@@ -65,14 +65,3 @@ services.RegisterWorkerTask<GetCustomerHandler>();
 services.RegisterWorkflow<SendCustomerNotification>();
 ```
 `RegisterWorkerTask` accepts delegate which can be used to configure task options like retry policy and timeouts.
-
-## Naming
-Workflow and task names are generated from class names, or using the *OriginalName* custom attribute.
-
-```
-[OriginalName("EMAIL_prepare")]
-public class PrepareEmailHandler : ITaskRequestHandler<PrepareEmailRequest, PrepareEmailResponse>
-{
-```
-
-
